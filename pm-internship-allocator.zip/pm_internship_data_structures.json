@@ -1,0 +1,159 @@
+{
+  "candidate_profile": {
+    "personal_info": {
+      "candidate_id": "string",
+      "name": "string",
+      "age": "integer (21-24)",
+      "gender": "string",
+      "location": {
+        "state": "string",
+        "district": "string",
+        "is_aspirational_district": "boolean",
+        "is_rural": "boolean"
+      }
+    },
+    "education": {
+      "highest_qualification": "string (10th/12th/ITI/Diploma/Graduate)",
+      "specialization": "string",
+      "institution_type": "string",
+      "marks_percentage": "float",
+      "year_of_completion": "integer"
+    },
+    "skills": {
+      "technical_skills": "list[string]",
+      "soft_skills": "list[string]",
+      "languages": "list[string]",
+      "certifications": "list[string]"
+    },
+    "preferences": {
+      "preferred_sectors": "list[string]",
+      "preferred_locations": "list[string]",
+      "work_mode_preference": "string (remote/hybrid/onsite)",
+      "career_interests": "list[string]"
+    },
+    "socio_economic": {
+      "family_income": "float",
+      "category": "string (General/SC/ST/OBC/EWS)",
+      "is_pwd": "boolean",
+      "is_first_generation_learner": "boolean"
+    }
+  },
+  "internship_position": {
+    "position_info": {
+      "internship_id": "string",
+      "company_name": "string",
+      "company_sector": "string",
+      "position_title": "string",
+      "department": "string"
+    },
+    "requirements": {
+      "required_education": "list[string]",
+      "required_skills": "list[string]",
+      "preferred_qualifications": "list[string]",
+      "experience_level": "string"
+    },
+    "location_details": {
+      "city": "string",
+      "state": "string",
+      "work_mode": "string (remote/hybrid/onsite)",
+      "travel_required": "boolean"
+    },
+    "allocation_quotas": {
+      "total_positions": "integer",
+      "general_quota": "integer",
+      "sc_quota": "integer",
+      "st_quota": "integer",
+      "obc_quota": "integer",
+      "ews_quota": "integer",
+      "pwd_quota": "integer",
+      "rural_quota": "integer",
+      "aspirational_district_quota": "integer"
+    }
+  },
+  "sectors": [
+    "Oil & Gas",
+    "Energy",
+    "Travel & Hospitality",
+    "Automotive",
+    "Banking & Financial Services",
+    "Information Technology",
+    "Healthcare",
+    "Manufacturing",
+    "Retail",
+    "Infrastructure",
+    "Telecommunications",
+    "Agriculture",
+    "Education",
+    "Media",
+    "Pharmaceuticals",
+    "Textiles",
+    "Food Processing",
+    "Mining",
+    "Real Estate",
+    "Insurance",
+    "Logistics",
+    "Steel",
+    "Defence",
+    "Aviation"
+  ],
+  "affirmative_action": {
+    "SC": 0.15,
+    "ST": 0.075,
+    "OBC": 0.27,
+    "EWS": 0.1,
+    "PWD": 0.04,
+    "Rural/Aspirational": 0.3
+  },
+  "skills_taxonomy": {
+    "technical_skills": {
+      "programming": [
+        "Python",
+        "Java",
+        "C++",
+        "JavaScript",
+        "SQL"
+      ],
+      "data_analysis": [
+        "Excel",
+        "Power BI",
+        "Tableau",
+        "R",
+        "SPSS"
+      ],
+      "digital_marketing": [
+        "SEO",
+        "SEM",
+        "Social Media",
+        "Content Marketing"
+      ],
+      "finance": [
+        "Accounting",
+        "Financial Analysis",
+        "Taxation",
+        "Audit"
+      ],
+      "design": [
+        "AutoCAD",
+        "Photoshop",
+        "UI/UX",
+        "Graphic Design"
+      ],
+      "mechanical": [
+        "CAD",
+        "Manufacturing",
+        "Quality Control",
+        "Maintenance"
+      ]
+    },
+    "soft_skills": [
+      "Communication",
+      "Leadership",
+      "Teamwork",
+      "Problem Solving",
+      "Adaptability",
+      "Time Management",
+      "Critical Thinking",
+      "Creativity"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "algorithm_performance": {
+    "total_candidates": 10,
+    "total_positions": 98,
+    "successful_allocations": 50,
+    "average_score": 0.5254918763099272,
+    "allocation_distribution": {
+      "Merit": 

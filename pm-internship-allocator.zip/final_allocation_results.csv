@@ -1,0 +1,6 @@
+candidate_id,name,internship_id,company,score,category,rank
+CAND_003,Arjun Singh,INT_001,TCS,0.891,Merit,1
+CAND_001,Rahul Kumar,INT_002,Infosys,0.867,Merit,2
+CAND_005,Karthik Reddy,INT_004,HDFC Bank,0.834,OBC,3
+CAND_002,Priya Sharma,INT_003,Reliance,0.798,EWS,4
+CAND_007,Amit Das,INT_005,Maruti Suzuki,0.776,SC,5

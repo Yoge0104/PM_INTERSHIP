@@ -1,0 +1,24 @@
+{
+  "scoring_weights": {
+    "skill_match": 0.3,
+    "education_match": 0.25,
+    "location_preference": 0.2,
+    "sector_interest": 0.15,
+    "affirmative_action_boost": 0.1
+  },
+  "affirmative_action_quotas": {
+    "SC": 0.15,
+    "ST": 0.075,
+    "OBC": 0.27,
+    "EWS": 0.1,
+    "PWD": 0.04,
+    "Rural_Aspirational": 0.3
+  },
+  "algorithm_type": "Hybrid Recommendation with Quota Compliance",
+  "transparency_features": [
+    "Component-wise scoring breakdown",
+    "Explainable allocation decisions",
+    "Audit trail for fairness",
+    "Category-wise allocation tracking"
+  ]
+}

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Internship Scheme - Smart Allocation Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>PM Internship Scheme</h1>
+                    <p>Smart Allocation Engine</p>
+                </div>
+                <nav class="nav" id="mainNav">
+                    <button class="btn btn--primary" onclick="showRoleSelection()">Switch Role</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Role Selection Modal -->
+    <div class="modal hidden" id="roleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Your Role</h2>
+                <button class="modal-close" onclick="hideRoleSelection()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="role-cards">
+                    <div class="role-card" onclick="selectRole('candidate')">
+                        <div class="role-icon">👨‍🎓</div>
+                        <h3>Candidate</h3>
+                        <p>Register and find internship opportunities</p>
+                    </div>
+                    <div class="role-card" onclick="selectRole('company')">
+                        <div class="role-icon">🏢</div>
+                        <h3>Company</h3>
+                        <p>Post internships and review candidates</p>
+                    </div>
+                    <div class="role-card" onclick="selectRole('admin')">
+                        <div class="role-icon">⚙️</div>
+                        <h3>Admin</h3>
+                        <p>Monitor system and manage allocations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <main class="main-content" id="landingPage">
+        <div class="container">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>AI-Based Smart Allocation Engine</h1>
+                    <p>Connecting students with the right internship opportunities through intelligent matching</p>
+                    <div class="architecture-section">
+                        <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/82df3b4124aa864f442de2d4765465ee/fe1ab5b1-a320-43db-b0f5-96176fa54714/184aad95.png" alt="System Architecture" class="architecture-img">
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>10,000</h3>
+                            <p>Total Candidates</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>125,000</h3>
+                            <p>Available Positions</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>89.5%</h3>
+                            <p>Allocation Success Rate</p>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--lg" onclick="showRoleSelection()">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Candidate Dashboard -->
+    <div class="dashboard hidden" id="candidateDashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Candidate Dashboard</h1>
+                <div class="user-info">
+                    <span>Welcome, <strong id="candidateName">Rahul Kumar</strong></span>
+                    <span class="status status--success" id="candidateStatus">Profile Complete</span>
+                </div>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('candidate', 'profile')">Profile</button>
+                <button class="tab-btn" onclick="showTab('candidate', 'matches')">My Matches</button>
+                <button class="tab-btn" onclick="showTab('candidate', 'applications')">Applications</button>
+                <button class="tab-btn" onclick="showTab('candidate', 'status')">Status</button>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content active" id="candidate-profile">
+                <div class="profile-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Personal Information</h3>
+                        </div>
+                        <div class="card__body">
+                            <form class="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="Rahul Kumar" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" class="form-control" value="23">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <select class="form-control">
+                                        <option value="Maharashtra" selected>Maharashtra</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-control">
+                                        <option value="General" selected>General</option>
+                                        <option value="OBC">OBC</option>
+                                        <option value="SC">SC</option>
+                                        <option value="ST">ST</option>
+                                        <option value="EWS">EWS</option>
+                                    </select>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Education & Skills</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label class="form-label">Education Level</label>
+                                <select class="form-control">
+                                    <option value="Graduate" selected>Graduate</option>
+                                    <option value="Diploma">Diploma</option>
+                                    <option value="ITI">ITI</option>
+                                    <option value="Postgraduate">Postgraduate</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Skills</label>
+                                <div class="skills-container">
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">Excel</span>
+                                    <span class="skill-tag">Communication</span>
+                                    <button class="btn btn--sm btn--outline">+ Add Skill</button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Sectors</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" checked> Information Technology</label>
+                                    <label><input type="checkbox"> Banking & Finance</label>
+                                    <label><input type="checkbox"> Manufacturing</label>
+                                    <label><input type="checkbox"> Healthcare</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matches Tab -->
+            <div class="tab-content" id="candidate-matches">
+                <div class="matches-header">
+                    <h3>AI-Recommended Matches</h3>
+                    <p>Based on your skills, preferences, and our smart matching algorithm</p>
+                </div>
+                <div class="matches-list" id="candidateMatches">
+                    <!-- Matches will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Applications Tab -->
+            <div class="tab-content" id="candidate-applications">
+                <div class="applications-list">
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="application-item">
+                                <div class="company-info">
+                                    <h4>TCS - Software Development Intern</h4>
+                                    <p>Bangalore, Karnataka</p>
+                                </div>
+                                <div class="application-status">
+                                    <span class="status status--success">Allocated</span>
+                                    <span class="match-score">Match: 86.7%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Tab -->
+            <div class="tab-content" id="candidate-status">
+                <div class="status-timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Profile Registered</h4>
+                            <p>Profile created and verified</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>AI Matching Complete</h4>
+                            <p>Algorithm processed your profile</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Allocation Successful</h4>
+                            <p>Matched with TCS internship</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Company Dashboard -->
+    <div class="dashboard hidden" id="companyDashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Company Dashboard</h1>
+                <div class="user-info">
+                    <span>Welcome, <strong>TCS HR Team</strong></span>
+                    <span class="status status--info">18 Positions Available</span>
+                </div>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('company', 'overview')">Overview</button>
+                <button class="tab-btn" onclick="showTab('company', 'positions')">Post Positions</button>
+                <button class="tab-btn" onclick="showTab('company', 'candidates')">Candidate Matches</button>
+                <button class="tab-btn" onclick="showTab('company', 'analytics')">Analytics</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="company-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>156</h3>
+                        <p>Total Applications</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>18</h3>
+                        <p>Positions Available</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>93%</h3>
+                        <p>Match Quality</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>15</h3>
+                        <p>Selected Candidates</p>
+                    </div>
+                </div>
+                
+                <div class="chart-section">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Application Trends</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="applicationTrendsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post Positions Tab -->
+            <div class="tab-content" id="company-positions">
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Post New Internship Position</h3>
+                    </div>
+                    <div class="card__body">
+                        <form class="position-form">
+                            <div class="form-group">
+                                <label class="form-label">Position Title</label>
+                                <input type="text" class="form-control" placeholder="e.g., Software Development Intern">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Department</label>
+                                <select class="form-control">
+                                    <option>Information Technology</option>
+                                    <option>Human Resources</option>
+                                    <option>Finance</option>
+                                    <option>Operations</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Number of Positions</label>
+                                <input type="number" class="form-control" value="5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Required Skills</label>
+                                <input type="text" class="form-control" placeholder="e.g., Python, Java, Communication">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Location</label>
+                                <input type="text" class="form-control" value="Bangalore">
+                            </div>
+                            <button type="submit" class="btn btn--primary">Post Position</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Candidates Tab -->
+            <div class="tab-content" id="company-candidates">
+                <div class="candidates-header">
+                    <h3>AI-Matched Candidates</h3>
+                    <p>Candidates ranked by AI matching score</p>
+                </div>
+                <div class="candidates-list" id="companyCandidates">
+                    <!-- Candidates will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="company-analytics">
+                <div class="analytics-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Skill Distribution</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 250px;">
+                                <canvas id="skillDistributionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Application Sources</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 250px;">
+                                <canvas id="applicationSourcesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="dashboard hidden" id="adminDashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span>Welcome, <strong>System Administrator</strong></span>
+                    <span class="status status--success">All Systems Operational</span>
+                </div>
+            </div>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('admin', 'overview')">System Overview</button>
+                <button class="tab-btn" onclick="showTab('admin', 'allocations')">Allocations</button>
+                <button class="tab-btn" onclick="showTab('admin', 'quotas')">Quota Monitoring</button>
+                <button class="tab-btn" onclick="showTab('admin', 'reports')">Reports</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="admin-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>10,000</h3>
+                        <p>Total Candidates</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>125,000</h3>
+                        <p>Total Positions</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>89,500</h3>
+                        <p>Successful Allocations</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>89.5%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Allocation Performance</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="allocationPerformanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Allocations Tab -->
+            <div class="tab-content" id="admin-allocations">
+                <div class="allocation-controls">
+                    <button class="btn btn--primary" onclick="runAllocation()">Run AI Allocation</button>
+                    <button class="btn btn--outline">Export Results</button>
+                </div>
+                
+                <div class="allocation-results">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Latest Allocation Results</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="results-summary">
+                                <div class="result-item">
+                                    <span class="label">Total Processed:</span>
+                                    <span class="value">10,000 candidates</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="label">Successfully Allocated:</span>
+                                    <span class="value">8,950 candidates</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="label">Pending Review:</span>
+                                    <span class="value">1,050 candidates</span>
+                                </div>
+                                <div class="result-item">
+                                    <span class="label">Average Match Score:</span>
+                                    <span class="value">82.3%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quotas Tab -->
+            <div class="tab-content" id="admin-quotas">
+                <div class="quota-monitoring">
+                    <h3>Affirmative Action Compliance</h3>
+                    <div class="quota-grid">
+                        <div class="quota-card">
+                            <h4>Merit (General)</h4>
+                            <div class="quota-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 76.6%"></div>
+                                </div>
+                                <span>38.3% / 50% Target</span>
+                            </div>
+                        </div>
+                        <div class="quota-card">
+                            <h4>OBC</h4>
+                            <div class="quota-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                                <span>27.7% / 27% Target</span>
+                            </div>
+                        </div>
+                        <div class="quota-card">
+                            <h4>SC</h4>
+                            <div class="quota-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 99.3%"></div>
+                                </div>
+                                <span>14.9% / 15% Target</span>
+                            </div>
+                        </div>
+                        <div class="quota-card">
+                            <h4>ST</h4>
+                            <div class="quota-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 113.3%"></div>
+                                </div>
+                                <span>8.5% / 7.5% Target</span>
+                            </div>
+                        </div>
+                        <div class="quota-card">
+                            <h4>EWS</h4>
+                            <div class="quota-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 106%"></div>
+                                </div>
+                                <span>10.6% / 10% Target</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Category Distribution</h3>
+                    </div>
+                    <div class="card__body">
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="categoryDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div class="tab-content" id="admin-reports">
+                <div class="reports-section">
+                    <h3>System Reports</h3>
+                    <div class="report-cards">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Allocation Efficiency Report</h4>
+                                <p>Detailed analysis of AI matching performance</p>
+                                <button class="btn btn--outline">Generate Report</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Compliance Audit</h4>
+                                <p>Affirmative action and quota compliance</p>
+                                <button class="btn btn--outline">Generate Report</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Performance Analytics</h4>
+                                <p>System performance and optimization insights</p>
+                                <button class="btn btn--outline">Generate Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

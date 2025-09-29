@@ -1,0 +1,12 @@
+{
+  "candidates": [
+    {
+      "personal_info": {
+        "candidate_id": "CAND_001",
+        "name": "Rahul Kumar",
+        "age": 23,
+        "gender": "Female",
+        "location": {
+          "state": "Bihar",
+          "district": "District_1",
+          "is_aspirational_district": 
